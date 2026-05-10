@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPaw — Bangladesh Pet Care Hub</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Hind+Siliguri:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============= LOGIN PAGE ============= -->
+<div id="loginPage" class="login-screen">
+  <div class="login-bg">
+    <!-- Animated pets in background -->
+    <div class="bg-pet bg-pet-1">🐕</div>
+    <div class="bg-pet bg-pet-2">🐈</div>
+    <div class="bg-pet bg-pet-3">🦜</div>
+    <div class="bg-pet bg-pet-4">🐠</div>
+    <div class="bg-pet bg-pet-5">🐰</div>
+    <div class="bg-pet bg-pet-6">🐢</div>
+    <div class="bg-pet bg-pet-7">🐹</div>
+    <div class="bg-pet bg-pet-8">🦮</div>
+    <div class="bg-pet bg-pet-9">😺</div>
+    <div class="bg-pet bg-pet-10">🐾</div>
+    <div class="login-paw paw-1">🐾</div>
+    <div class="login-paw paw-2">🐾</div>
+    <div class="login-paw paw-3">🐾</div>
+  </div>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">🐾</div>
+      <h1>PetPaw</h1>
+      <p data-en="Bangladesh's #1 Pet Care Companion" data-bn="বাংলাদেশের #১ পেট কেয়ার সঙ্গী">Bangladesh's #1 Pet Care Companion</p>
+    </div>
+
+    <div class="lang-toggle-login">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="bn">বাং</button>
+    </div>
+
+    <div class="login-tabs">
+      <button class="login-tab active" data-tab="login" data-en="Login" data-bn="লগইন">Login</button>
+      <button class="login-tab" data-tab="signup" data-en="Sign Up" data-bn="সাইন আপ">Sign Up</button>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <label data-en="Email or Phone" data-bn="ইমেইল বা ফোন">Email or Phone</label>
+        <input type="text" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label data-en="Password" data-bn="পাসওয়ার্ড">Password</label>
+        <input type="password" placeholder="••••••••" required>
+      </div>
+      <div class="form-row">
+        <label class="checkbox"><input type="checkbox"><span></span><em data-en="Remember me" data-bn="মনে রাখুন">Remember me</em></label>
+        <a href="#" data-en="Forgot password?" data-bn="পাসওয়ার্ড ভুলে গেছেন?">Forgot password?</a>
+      </div>
+      <button type="submit" class="login-submit" data-en="Enter PetPaw" data-bn="পেটপ এ প্রবেশ করুন">Enter PetPaw</button>
+      <div class="divider"><span data-en="or continue with" data-bn="অথবা এর সাথে যান">or continue with</span></div>
+      <div class="social-login">
+        <button type="button" class="social-btn">G</button>
+        <button type="button" class="social-btn">f</button>
+        <button type="button" class="social-btn">🍎</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============= MAIN APP ============= -->
+<div id="mainApp" class="main-app hidden">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="logo-mini">
+      <span class="logo-emoji">🐾</span>
+      <span class="logo-text">PetPaw</span>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="bn">বাং</button>
+      </div>
+      <button class="icon-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+      <div class="user-chip">
+        <div class="avatar">👤</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <button class="nav-item active" data-section="home">
+      <span class="nav-emoji">🏠</span>
+      <span class="nav-label" data-en="Home" data-bn="হোম">Home</span>
+    </button>
+    <button class="nav-item" data-section="marketplace">
+      <span class="nav-emoji">🐶</span>
+      <span class="nav-label" data-en="Marketplace" data-bn="মার্কেটপ্লেস">Marketplace</span>
+    </button>
+    <button class="nav-item" data-section="shop">
+      <span class="nav-emoji">🛒</span>
+      <span class="nav-label" data-en="Pet Shop" data-bn="পেট শপ">Pet Shop</span>
+    </button>
+    <button class="nav-item" data-section="vet">
+      <span class="nav-emoji">🩺</span>
+      <span class="nav-label" data-en="Vet Services" data-bn="ভেট সেবা">Vet Services</span>
+    </button>
+    <button class="nav-item" data-section="dashboard">
+      <span class="nav-emoji">📊</span>
+      <span class="nav-label" data-en="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</span>
+    </button>
+    <button class="nav-item" data-section="care">
+      <span class="nav-emoji">📚</span>
+      <span class="nav-label" data-en="Care Guide" data-bn="যত্ন গাইড">Care Guide</span>
+    </button>
+    <button class="nav-item" data-section="community">
+      <span class="nav-emoji">💬</span>
+      <span class="nav-label" data-en="Community" data-bn="কমিউনিটি">Community</span>
+    </button>
+    <button class="nav-item" data-section="lostfound">
+      <span class="nav-emoji">🔍</span>
+      <span class="nav-label" data-en="Lost & Found" data-bn="হারানো-পাওয়া">Lost & Found</span>
+    </button>
+    <button class="nav-item" data-section="ai">
+      <span class="nav-emoji">🤖</span>
+      <span class="nav-label" data-en="AI Assistant" data-bn="এআই সহকারী">AI Assistant</span>
+    </button>
+    <button class="nav-item" data-section="cart">
+      <span class="nav-emoji">🧺</span>
+      <span class="nav-label" data-en="My Cart" data-bn="আমার কার্ট">My Cart</span>
+    </button>
+  </aside>
+
+  <main class="content">
+
+    <!-- ====== 1. HOME ====== -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-tag" data-en="🇧🇩 Bangladesh's Largest Pet Network" data-bn="🇧🇩 বাংলাদেশের বৃহত্তম পেট নেটওয়ার্ক">🇧🇩 Bangladesh's Largest Pet Network</span>
+          <h1 data-en="Every paw deserves a loving home." data-bn="প্রতিটি পশুর জন্য ভালোবাসার ঘর।">Every paw deserves a loving home.</h1>
+          <p data-en="Find pets, vets, food, and friends — all in one place. Trusted by 50,000+ pet parents across Bangladesh." data-bn="পোষা প্রাণী, ভেট, খাবার, বন্ধু — সব এক জায়গায়। বাংলাদেশজুড়ে ৫০,০০০+ পেট প্যারেন্টের বিশ্বস্ত।">Find pets, vets, food, and friends — all in one place. Trusted by 50,000+ pet parents across Bangladesh.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" data-section-link="marketplace" data-en="Find a Pet" data-bn="পোষা প্রাণী খুঁজুন">Find a Pet</button>
+            <button class="btn-ghost" data-section-link="vet" data-en="Book a Vet" data-bn="ভেট বুক করুন">Book a Vet</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-circle">
+            <div class="hero-pet hero-pet-main">🐕</div>
+            <div class="hero-orbit orbit-1"><span>🦴</span></div>
+            <div class="hero-orbit orbit-2"><span>❤️</span></div>
+            <div class="hero-orbit orbit-3"><span>🐾</span></div>
+            <div class="hero-orbit orbit-4"><span>🎾</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🐾</div>
+          <div class="stat-num" data-target="2840">0</div>
+          <div class="stat-label" data-en="Pets Available" data-bn="উপলব্ধ পোষা প্রাণী">Pets Available</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🩺</div>
+          <div class="stat-num" data-target="148">0</div>
+          <div class="stat-label" data-en="Verified Vets" data-bn="যাচাইকৃত ভেট">Verified Vets</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🛍️</div>
+          <div class="stat-num" data-target="5200">0</div>
+          <div class="stat-label" data-en="Products" data-bn="পণ্য">Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-num" data-target="50000">0</div>
+          <div class="stat-label" data-en="Happy Owners" data-bn="খুশি মালিক">Happy Owners</div>
+        </div>
+      </div>
+
+      <h2 class="section-title" data-en="Browse by Category" data-bn="ক্যাটাগরি অনুসারে দেখুন">Browse by Category</h2>
+      <div class="chips" id="categoryChips">
+        <button class="chip active">🐶 <span data-en="All" data-bn="সব">All</span></button>
+        <button class="chip">🐕 <span data-en="Dogs" data-bn="কুকুর">Dogs</span></button>
+        <button class="chip">🐈 <span data-en="Cats" data-bn="বিড়াল">Cats</span></button>
+        <button class="chip">🦜 <span data-en="Birds" data-bn="পাখি">Birds</span></button>
+        <button class="chip">🐠 <span data-en="Fish" data-bn="মাছ">Fish</span></button>
+        <button class="chip">🐰 <span data-en="Rabbits" data-bn="খরগোশ">Rabbits</span></button>
+        <button class="chip">🐢 <span data-en="Reptiles" data-bn="সরীসৃপ">Reptiles</span></button>
+      </div>
+
+      <h2 class="section-title" data-en="Featured Pets" data-bn="বিশেষ পোষা প্রাণী">Featured Pets</h2>
+      <div class="grid-cards" id="featuredPets"></div>
+
+      <h2 class="section-title" data-en="Popular Products" data-bn="জনপ্রিয় পণ্য">Popular Products</h2>
+      <div class="grid-cards" id="featuredProducts"></div>
+    </section>
+
+    <!-- ====== 2. MARKETPLACE ====== -->
+    <section class="page" id="marketplace">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="🐶 Pet Marketplace" data-bn="🐶 পেট মার্কেটপ্লেস">🐶 Pet Marketplace</h1>
+          <p data-en="Browse loving pets ready for their new home" data-bn="নতুন বাড়ির জন্য প্রস্তুত পোষা প্রাণী খুঁজুন">Browse loving pets ready for their new home</p>
+        </div>
+        <div class="page-mascot mascot-marketplace">
+          <div class="mascot-anim">🐕‍🦺</div>
+          <div class="mascot-bubble">🦴</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filterType">
+          <option value="all" data-en="All Types" data-bn="সব ধরনের">All Types</option>
+          <option value="dog" data-en="Dogs" data-bn="কুকুর">Dogs</option>
+          <option value="cat" data-en="Cats" data-bn="বিড়াল">Cats</option>
+          <option value="bird" data-en="Birds" data-bn="পাখি">Birds</option>
+          <option value="fish" data-en="Fish" data-bn="মাছ">Fish</option>
+          <option value="rabbit" data-en="Rabbits" data-bn="খরগোশ">Rabbits</option>
+        </select>
+        <select id="filterPrice">
+          <option value="all" data-en="Any Price" data-bn="যেকোনো দাম">Any Price</option>
+          <option value="0-5000" data-en="Under ৳5,000" data-bn="৫,০০০ টাকার নিচে">Under ৳5,000</option>
+          <option value="5000-15000" data-en="৳5K – ৳15K" data-bn="৫হা – ১৫হা">৳5K – ৳15K</option>
+          <option value="15000-50000" data-en="৳15K – ৳50K" data-bn="১৫হা – ৫০হা">৳15K – ৳50K</option>
+          <option value="50000-999999" data-en="Above ৳50K" data-bn="৫০হা+">Above ৳50K</option>
+        </select>
+        <select id="filterLocation">
+          <option value="all" data-en="All Locations" data-bn="সব স্থান">All Locations</option>
+          <option value="Dhaka">Dhaka</option>
+          <option value="Chittagong">Chittagong</option>
+          <option value="Sylhet">Sylhet</option>
+          <option value="Khulna">Khulna</option>
+          <option value="Rajshahi">Rajshahi</option>
+        </select>
+        <select id="filterSort">
+          <option value="newest" data-en="Newest First" data-bn="নতুনতম প্রথম">Newest First</option>
+          <option value="low" data-en="Price: Low to High" data-bn="দাম: কম থেকে বেশি">Price: Low to High</option>
+          <option value="high" data-en="Price: High to Low" data-bn="দাম: বেশি থেকে কম">Price: High to Low</option>
+        </select>
+        <button class="btn-primary" id="listPetBtn" data-en="+ List Your Pet" data-bn="+ আপনার পেট লিস্ট করুন">+ List Your Pet</button>
+      </div>
+
+      <div class="grid-cards" id="marketplaceList"></div>
+    </section>
+
+    <!-- ====== 3. PET SHOP ====== -->
+    <section class="page" id="shop">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="🛒 Pet Shop" data-bn="🛒 পেট শপ">🛒 Pet Shop</h1>
+          <p data-en="Premium food, toys & accessories — delivered nationwide" data-bn="প্রিমিয়াম খাবার, খেলনা ও আনুষঙ্গিক — সারাদেশে ডেলিভারি">Premium food, toys & accessories — delivered nationwide</p>
+        </div>
+        <div class="page-mascot mascot-shop">
+          <div class="mascot-anim">🛍️</div>
+          <div class="mascot-bubble">🦴</div>
+        </div>
+      </div>
+
+      <h2 class="section-title" data-en="🍖 Food & Treats" data-bn="🍖 খাবার ও ট্রিটস">🍖 Food & Treats</h2>
+      <div class="grid-cards" id="shopFood"></div>
+
+      <h2 class="section-title" data-en="🎾 Toys & Accessories" data-bn="🎾 খেলনা ও আনুষঙ্গিক">🎾 Toys & Accessories</h2>
+      <div class="grid-cards" id="shopToys"></div>
+    </section>
+
+    <!-- ====== 4. VET SERVICES ====== -->
+    <section class="page" id="vet">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="🩺 Vet Services" data-bn="🩺 ভেট সেবা">🩺 Vet Services</h1>
+          <p data-en="Connect with verified veterinarians across Bangladesh — online or in person" data-bn="বাংলাদেশজুড়ে যাচাইকৃত পশুচিকিৎসকদের সাথে যুক্ত হোন — অনলাইনে বা সরাসরি">Connect with verified veterinarians across Bangladesh — online or in person</p>
+        </div>
+        <div class="page-mascot mascot-vet">
+          <div class="vet-doctor">
+            <div class="vet-head">👨‍⚕️</div>
+            <div class="vet-stethoscope">🩺</div>
+            <div class="vet-patient">🐕</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="emergency-banner">
+        <div class="pulse-dot"></div>
+        <div class="emergency-text">
+          <strong data-en="24/7 Emergency Hotline" data-bn="২৪/৭ জরুরি হটলাইন">24/7 Emergency Hotline</strong>
+          <span>📞 +880 1700-911-911</span>
+        </div>
+        <button class="btn-emergency" data-en="Call Now" data-bn="এখনই কল করুন">Call Now</button>
+      </div>
+
+      <div class="vet-filter">
+        <button class="vet-pill active" data-en="All Specialists" data-bn="সব বিশেষজ্ঞ">All Specialists</button>
+        <button class="vet-pill" data-en="General" data-bn="সাধারণ">General</button>
+        <button class="vet-pill" data-en="Surgery" data-bn="সার্জারি">Surgery</button>
+        <button class="vet-pill" data-en="Dermatology" data-bn="চর্ম">Dermatology</button>
+        <button class="vet-pill" data-en="Exotic Pets" data-bn="বহিরাগত">Exotic Pets</button>
+      </div>
+
+      <div class="grid-cards" id="vetList"></div>
+    </section>
+
+    <!-- ====== 5. DASHBOARD ====== -->
+    <section class="page" id="dashboard">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="📊 Pet Dashboard" data-bn="📊 পেট ড্যাশবোর্ড">📊 Pet Dashboard</h1>
+          <p data-en="Track your pet's health, activity & daily care" data-bn="আপনার পেটের স্বাস্থ্য, কার্যকলাপ ও দৈনিক যত্ন ট্র্যাক করুন">Track your pet's health, activity & daily care</p>
+        </div>
+        <div class="page-mascot mascot-dashboard">
+          <div class="mascot-anim">📈</div>
+          <div class="mascot-bubble">💚</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="pet-profile-card">
+          <div class="pet-avatar-big">🐕</div>
+          <div class="pet-info">
+            <h2>Buddy</h2>
+            <p data-en="Golden Retriever • 3 years old" data-bn="গোল্ডেন রিট্রিভার • ৩ বছর">Golden Retriever • 3 years old</p>
+            <div class="pet-tags">
+              <span class="pet-tag">💉 <span data-en="Vaccinated" data-bn="টিকা দেওয়া">Vaccinated</span></span>
+              <span class="pet-tag">🦴 12 kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="health-card">
+          <h3 data-en="Health Status" data-bn="স্বাস্থ্য অবস্থা">Health Status</h3>
+          <div class="health-bar">
+            <div class="bar-row">
+              <div class="bar-label"><span>❤️ <span data-en="Health" data-bn="স্বাস্থ্য">Health</span></span><span>92%</span></div>
+              <div class="bar"><div class="bar-fill bf-health" style="--w:92%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>🏃 <span data-en="Activity" data-bn="কার্যকলাপ">Activity</span></span><span>78%</span></div>
+              <div class="bar"><div class="bar-fill bf-activity" style="--w:78%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>🍖 <span data-en="Nutrition" data-bn="পুষ্টি">Nutrition</span></span><span>85%</span></div>
+              <div class="bar"><div class="bar-fill bf-nutrition" style="--w:85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-card">
+          <h3 data-en="Daily Checklist" data-bn="দৈনিক চেকলিস্ট">Daily Checklist</h3>
+          <ul class="checklist" id="checklist">
+            <li data-task="0"><span class="check"></span><span data-en="Morning walk (30 min)" data-bn="সকালের হাঁটা (৩০ মিনিট)">Morning walk (30 min)</span></li>
+            <li data-task="1"><span class="check"></span><span data-en="Breakfast at 8 AM" data-bn="সকাল ৮টায় নাস্তা">Breakfast at 8 AM</span></li>
+            <li data-task="2"><span class="check"></span><span data-en="Brushing & grooming" data-bn="ব্রাশিং ও গ্রুমিং">Brushing & grooming</span></li>
+            <li data-task="3"><span class="check"></span><span data-en="Playtime in afternoon" data-bn="বিকালে খেলার সময়">Playtime in afternoon</span></li>
+            <li data-task="4"><span class="check"></span><span data-en="Dinner at 7 PM" data-bn="সন্ধ্যা ৭টায় ডিনার">Dinner at 7 PM</span></li>
+            <li data-task="5"><span class="check"></span><span data-en="Vitamins & medication" data-bn="ভিটামিন ও ওষুধ">Vitamins & medication</span></li>
+          </ul>
+          <div class="progress-wrap">
+            <div class="progress-label"><span data-en="Today's Progress" data-bn="আজকের অগ্রগতি">Today's Progress</span><span id="progressText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="reminder-card">
+          <h3 data-en="🔔 Upcoming Reminders" data-bn="🔔 আসন্ন রিমাইন্ডার">🔔 Upcoming Reminders</h3>
+          <div class="reminder-item"><span class="rem-icon">💉</span><div><strong data-en="Annual Vaccination" data-bn="বার্ষিক টিকা">Annual Vaccination</strong><small data-en="Tomorrow, 10:00 AM" data-bn="আগামীকাল, সকাল ১০টা">Tomorrow, 10:00 AM</small></div></div>
+          <div class="reminder-item"><span class="rem-icon">✂️</span><div><strong data-en="Grooming Session" data-bn="গ্রুমিং সেশন">Grooming Session</strong><small data-en="May 15, 3:00 PM" data-bn="১৫ মে, বিকাল ৩টা">May 15, 3:00 PM</small></div></div>
+          <div class="reminder-item"><span class="rem-icon">🦷</span><div><strong data-en="Dental Cleaning" data-bn="দাঁত পরিষ্কার">Dental Cleaning</strong><small data-en="May 22, 11:00 AM" data-bn="২২ মে, সকাল ১১টা">May 22, 11:00 AM</small></div></div>
+        </div>
+
+        <div class="orders-card">
+          <h3 data-en="📦 Recent Orders" data-bn="📦 সাম্প্রতিক অর্ডার">📦 Recent Orders</h3>
+          <div class="order-row"><span>🍖</span><div><strong>Royal Canin Adult 4kg</strong><small>Order #PP2840 • Delivered</small></div><span class="order-price">৳3,200</span></div>
+          <div class="order-row"><span>🎾</span><div><strong>Kong Classic Toy</strong><small>Order #PP2756 • Delivered</small></div><span class="order-price">৳850</span></div>
+          <div class="order-row"><span>💊</span><div><strong>Vitamin B-Complex</strong><small>Order #PP2701 • In Transit</small></div><span class="order-price">৳450</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 6. CARE GUIDE ====== -->
+    <section class="page" id="care">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="📚 Care Guide" data-bn="📚 যত্ন গাইড">📚 Care Guide</h1>
+          <p data-en="Expert-written guides to keep your pet thriving" data-bn="আপনার পেটকে সুস্থ রাখার বিশেষজ্ঞ গাইড">Expert-written guides to keep your pet thriving</p>
+        </div>
+        <div class="page-mascot mascot-care">
+          <div class="mascot-anim">📖</div>
+          <div class="mascot-bubble">🐾</div>
+        </div>
+      </div>
+
+      <h2 class="section-title" data-en="⏰ Daily Feeding Schedule" data-bn="⏰ দৈনিক খাওয়ানোর সময়সূচি">⏰ Daily Feeding Schedule</h2>
+      <div class="schedule-timeline">
+        <div class="schedule-item">
+          <div class="schedule-time">7:00 AM</div>
+          <div class="schedule-dot"></div>
+          <div class="schedule-content"><strong>🌅 <span data-en="Morning Meal" data-bn="সকালের খাবার">Morning Meal</span></strong><p data-en="Dry food + water — boosts metabolism" data-bn="শুকনো খাবার + পানি — বিপাক বাড়ায়">Dry food + water — boosts metabolism</p></div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">12:30 PM</div>
+          <div class="schedule-dot"></div>
+          <div class="schedule-content"><strong>☀️ <span data-en="Light Snack" data-bn="হালকা স্ন্যাক্স">Light Snack</span></strong><p data-en="Treats or boiled chicken pieces" data-bn="ট্রিটস বা সেদ্ধ মুরগির টুকরো">Treats or boiled chicken pieces</p></div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">4:00 PM</div>
+          <div class="schedule-dot"></div>
+          <div class="schedule-content"><strong>🌤️ <span data-en="Activity & Hydration" data-bn="কার্যকলাপ ও জল">Activity & Hydration</span></strong><p data-en="Walk + fresh water bowl refill" data-bn="হাঁটা + তাজা পানির বাটি রিফিল">Walk + fresh water bowl refill</p></div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">7:00 PM</div>
+          <div class="schedule-dot"></div>
+          <div class="schedule-content"><strong>🌙 <span data-en="Dinner" data-bn="রাতের খাবার">Dinner</span></strong><p data-en="Wet food + vegetables — main meal" data-bn="ভেজা খাবার + সবজি — প্রধান খাবার">Wet food + vegetables — main meal</p></div>
+        </div>
+      </div>
+
+      <h2 class="section-title" data-en="Care by Pet Type" data-bn="পেটের ধরন অনুযায়ী যত্ন">Care by Pet Type</h2>
+      <div class="grid-cards">
+        <div class="care-card care-dog">
+          <div class="care-icon">🐕</div>
+          <h3 data-en="Dog Care" data-bn="কুকুরের যত্ন">Dog Care</h3>
+          <ul>
+            <li data-en="Daily walks: 30-60 min" data-bn="দৈনিক হাঁটা: ৩০-৬০ মিনিট">Daily walks: 30-60 min</li>
+            <li data-en="Brush coat 2-3x/week" data-bn="সপ্তাহে ২-৩ বার ব্রাশিং">Brush coat 2-3x/week</li>
+            <li data-en="Dental check monthly" data-bn="মাসিক দাঁত পরীক্ষা">Dental check monthly</li>
+            <li data-en="Annual vaccination" data-bn="বার্ষিক টিকা">Annual vaccination</li>
+          </ul>
+        </div>
+        <div class="care-card care-cat">
+          <div class="care-icon">🐈</div>
+          <h3 data-en="Cat Care" data-bn="বিড়ালের যত্ন">Cat Care</h3>
+          <ul>
+            <li data-en="Clean litter box daily" data-bn="দৈনিক লিটার বক্স পরিষ্কার">Clean litter box daily</li>
+            <li data-en="Brush long-haired breeds" data-bn="লম্বা চুলের জাত ব্রাশ করুন">Brush long-haired breeds</li>
+            <li data-en="Trim claws bi-weekly" data-bn="দুই সপ্তাহে নখ কাটুন">Trim claws bi-weekly</li>
+            <li data-en="Indoor enrichment toys" data-bn="ইনডোর খেলনা">Indoor enrichment toys</li>
+          </ul>
+        </div>
+        <div class="care-card care-bird">
+          <div class="care-icon">🦜</div>
+          <h3 data-en="Bird Care" data-bn="পাখির যত্ন">Bird Care</h3>
+          <ul>
+            <li data-en="Spacious cage required" data-bn="প্রশস্ত খাঁচা প্রয়োজন">Spacious cage required</li>
+            <li data-en="Fresh fruits & seeds daily" data-bn="দৈনিক তাজা ফল ও বীজ">Fresh fruits & seeds daily</li>
+            <li data-en="Out-of-cage time 2hr+" data-bn="খাঁচার বাইরে সময় ২ ঘন্টা+">Out-of-cage time 2hr+</li>
+            <li data-en="Avoid kitchen fumes" data-bn="রান্নাঘরের ধোঁয়া এড়িয়ে চলুন">Avoid kitchen fumes</li>
+          </ul>
+        </div>
+        <div class="care-card care-fish">
+          <div class="care-icon">🐠</div>
+          <h3 data-en="Fish Care" data-bn="মাছের যত্ন">Fish Care</h3>
+          <ul>
+            <li data-en="Maintain water pH 6.5-7.5" data-bn="পানির পিএইচ ৬.৫-৭.৫ বজায় রাখুন">Maintain water pH 6.5-7.5</li>
+            <li data-en="Change 25% water weekly" data-bn="সাপ্তাহিক ২৫% পানি পরিবর্তন">Change 25% water weekly</li>
+            <li data-en="Feed 2x daily, small portions" data-bn="দিনে ২ বার অল্প পরিমাণে খাওয়ান">Feed 2x daily, small portions</li>
+            <li data-en="Test water monthly" data-bn="মাসিক পানি পরীক্ষা">Test water monthly</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 7. COMMUNITY ====== -->
+    <section class="page" id="community">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="💬 Community" data-bn="💬 কমিউনিটি">💬 Community</h1>
+          <p data-en="Share moments. Learn together. Make friends." data-bn="মুহূর্ত শেয়ার করুন। একসাথে শিখুন। বন্ধু বানান।">Share moments. Learn together. Make friends.</p>
+        </div>
+        <div class="page-mascot mascot-community">
+          <div class="mascot-anim">💕</div>
+          <div class="mascot-bubble">💬</div>
+        </div>
+      </div>
+
+      <div class="community-layout">
+        <div class="feed">
+          <div class="post-composer">
+            <div class="avatar">👤</div>
+            <input type="text" placeholder="Share something about your pet..." id="composerInput">
+            <button class="btn-primary" id="postBtn" data-en="Post" data-bn="পোস্ট">Post</button>
+          </div>
+          <div id="feedList"></div>
+        </div>
+
+        <aside class="community-side">
+          <div class="trend-card">
+            <h3 data-en="🔥 Trending Pets" data-bn="🔥 ট্রেন্ডিং পেট">🔥 Trending Pets</h3>
+            <div class="trend-row"><span>🐕</span><div><strong>Buddy</strong><small>2.4K followers</small></div></div>
+            <div class="trend-row"><span>🐈</span><div><strong>Whiskers</strong><small>1.8K followers</small></div></div>
+            <div class="trend-row"><span>🦜</span><div><strong>Mango</strong><small>1.2K followers</small></div></div>
+          </div>
+          <div class="trend-card">
+            <h3 data-en="🏆 Top Owners" data-bn="🏆 শীর্ষ মালিক">🏆 Top Owners</h3>
+            <div class="trend-row"><span class="rank">1</span><div><strong>Rakib Hassan</strong><small>485 posts</small></div><button class="btn-follow" data-en="Follow" data-bn="ফলো">Follow</button></div>
+            <div class="trend-row"><span class="rank">2</span><div><strong>Nadia Ahmed</strong><small>412 posts</small></div><button class="btn-follow" data-en="Follow" data-bn="ফলো">Follow</button></div>
+            <div class="trend-row"><span class="rank">3</span><div><strong>Tanvir Khan</strong><small>389 posts</small></div><button class="btn-follow" data-en="Follow" data-bn="ফলো">Follow</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====== 8. LOST & FOUND ====== -->
+    <section class="page" id="lostfound">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="🔍 Lost & Found" data-bn="🔍 হারানো ও পাওয়া">🔍 Lost & Found</h1>
+          <p data-en="Help reunite pets with their families" data-bn="পেটদের তাদের পরিবারের সাথে মিলিত হতে সাহায্য করুন">Help reunite pets with their families</p>
+        </div>
+        <div class="page-mascot mascot-lostfound">
+          <div class="mascot-anim">🔎</div>
+          <div class="mascot-bubble">❓</div>
+        </div>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="lost" data-en="🚨 Lost Pets" data-bn="🚨 হারানো পেট">🚨 Lost Pets</button>
+        <button class="tab-btn" data-tab="found" data-en="✅ Found Pets" data-bn="✅ পাওয়া পেট">✅ Found Pets</button>
+        <button class="btn-primary tab-action" data-en="+ Report" data-bn="+ রিপোর্ট">+ Report</button>
+      </div>
+
+      <div class="grid-cards" id="lostList"></div>
+      <div class="grid-cards hidden" id="foundList"></div>
+    </section>
+
+    <!-- ====== 9. AI ASSISTANT ====== -->
+    <section class="page" id="ai">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="🤖 AI Pet Assistant" data-bn="🤖 এআই পেট সহকারী">🤖 AI Pet Assistant</h1>
+          <p data-en="Ask anything about pets — get instant smart answers" data-bn="পেট সম্পর্কে যেকোনো প্রশ্ন করুন — সাথে সাথে স্মার্ট উত্তর পান">Ask anything about pets — get instant smart answers</p>
+        </div>
+        <div class="page-mascot mascot-ai">
+          <div class="ai-bot">
+            <div class="bot-head">🤖</div>
+            <div class="bot-spark s1">✨</div>
+            <div class="bot-spark s2">⚡</div>
+            <div class="bot-spark s3">💫</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-chat">
+          <div class="chat-window" id="chatWindow">
+            <div class="msg msg-bot">
+              <div class="bot-avatar">🤖</div>
+              <div class="msg-bubble" data-en="👋 Hi! I'm PawBot. Ask me anything about pet care, health, training, or use the Pet Matchmaker to find your perfect companion!" data-bn="👋 হ্যালো! আমি পঅবট। পেট কেয়ার, স্বাস্থ্য, প্রশিক্ষণ সম্পর্কে যেকোনো প্রশ্ন করুন!">👋 Hi! I'm PawBot. Ask me anything about pet care, health, training, or use the Pet Matchmaker to find your perfect companion!</div>
+            </div>
+          </div>
+          <div class="preset-prompts">
+            <button class="preset" data-en="Best food for puppies?" data-bn="কুকুরছানার জন্য সেরা খাবার?">Best food for puppies?</button>
+            <button class="preset" data-en="How to train a kitten?" data-bn="বিড়ালছানা প্রশিক্ষণ?">How to train a kitten?</button>
+            <button class="preset" data-en="Common dog illnesses?" data-bn="কুকুরের সাধারণ অসুখ?">Common dog illnesses?</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask PawBot anything...">
+            <button class="btn-primary" id="chatSend">→</button>
+          </div>
+        </div>
+
+        <div class="matchmaker-card">
+          <h3>💘 <span data-en="Pet Matchmaker" data-bn="পেট ম্যাচমেকার">Pet Matchmaker</span></h3>
+          <p data-en="Tell us about your lifestyle, we'll find your perfect pet." data-bn="আপনার জীবনযাত্রা বলুন, আমরা সঠিক পেট খুঁজে দেব।">Tell us about your lifestyle, we'll find your perfect pet.</p>
+
+          <label data-en="🏠 Available Space" data-bn="🏠 উপলব্ধ স্থান">🏠 Available Space</label>
+          <select id="mmSpace">
+            <option value="small" data-en="Small apartment" data-bn="ছোট ফ্ল্যাট">Small apartment</option>
+            <option value="medium" data-en="Medium home" data-bn="মাঝারি বাড়ি">Medium home</option>
+            <option value="large" data-en="Large house with yard" data-bn="বাগানসহ বড় বাড়ি">Large house with yard</option>
+          </select>
+
+          <label data-en="🏃 Activity Level" data-bn="🏃 কার্যকলাপ স্তর">🏃 Activity Level</label>
+          <select id="mmActivity">
+            <option value="low" data-en="Mostly relaxed" data-bn="বেশিরভাগ সময় শান্ত">Mostly relaxed</option>
+            <option value="medium" data-en="Moderately active" data-bn="মাঝারি সক্রিয়">Moderately active</option>
+            <option value="high" data-en="Very active" data-bn="অত্যন্ত সক্রিয়">Very active</option>
+          </select>
+
+          <label data-en="💰 Monthly Budget" data-bn="💰 মাসিক বাজেট">💰 Monthly Budget</label>
+          <select id="mmBudget">
+            <option value="low" data-en="৳1,000 – ৳3,000" data-bn="১,০০০ – ৩,০০০ টাকা">৳1,000 – ৳3,000</option>
+            <option value="medium" data-en="৳3,000 – ৳8,000" data-bn="৩,০০০ – ৮,০০০ টাকা">৳3,000 – ৳8,000</option>
+            <option value="high" data-en="৳8,000+" data-bn="৮,০০০+ টাকা">৳8,000+</option>
+          </select>
+
+          <button class="btn-primary" id="mmFind" data-en="✨ Find My Pet" data-bn="✨ আমার পেট খুঁজুন">✨ Find My Pet</button>
+
+          <div id="mmResult" class="mm-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 10. CART ====== -->
+    <section class="page" id="cart">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 data-en="🧺 My Cart" data-bn="🧺 আমার কার্ট">🧺 My Cart</h1>
+          <p data-en="Review your items & checkout securely" data-bn="আপনার আইটেম পর্যালোচনা করুন এবং নিরাপদে চেকআউট করুন">Review your items & checkout securely</p>
+        </div>
+        <div class="page-mascot mascot-cart">
+          <div class="mascot-anim">🧺</div>
+          <div class="mascot-bubble">💝</div>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-summary">
+          <h3 data-en="Order Summary" data-bn="অর্ডার সারাংশ">Order Summary</h3>
+          <div class="sum-row"><span data-en="Subtotal" data-bn="উপ-মোট">Subtotal</span><span id="sumSub">৳0</span></div>
+          <div class="sum-row"><span data-en="Delivery" data-bn="ডেলিভারি">Delivery</span><span>৳60</span></div>
+          <div class="sum-row"><span data-en="Tax (5%)" data-bn="ট্যাক্স (৫%)">Tax (5%)</span><span id="sumTax">৳0</span></div>
+          <div class="sum-row total"><span data-en="Total" data-bn="মোট">Total</span><span id="sumTotal">৳60</span></div>
+          <button class="btn-primary btn-full" data-en="Checkout via SSLCommerz" data-bn="SSLCommerz দিয়ে চেকআউট">Checkout via SSLCommerz</button>
+          <div class="payment-logos">
+            <span>💳 Card</span><span>📱 bKash</span><span>📱 Nagad</span><span>📱 Rocket</span>
+          </div>
+          <p class="secure-note">🔒 <span data-en="Secured by SSLCommerz — Bangladesh's trusted payment gateway" data-bn="SSLCommerz দ্বারা সুরক্ষিত — বাংলাদেশের বিশ্বস্ত পেমেন্ট গেটওয়ে">Secured by SSLCommerz — Bangladesh's trusted payment gateway</span></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============= MODALS ============= -->
+<div class="modal-overlay" id="modalOverlay">
+  <!-- List Pet Modal -->
+  <div class="modal" id="listPetModal">
+    <button class="modal-close">×</button>
+    <h2 data-en="📝 List Your Pet" data-bn="📝 আপনার পেট লিস্ট করুন">📝 List Your Pet</h2>
+    <div class="form-grid">
+      <div class="form-group"><label data-en="Pet Name" data-bn="পেটের নাম">Pet Name</label><input type="text" placeholder="Buddy"></div>
+      <div class="form-group"><label data-en="Type" data-bn="ধরন">Type</label><select><option>Dog</option><option>Cat</option><option>Bird</option><option>Fish</option><option>Rabbit</option></select></div>
+      <div class="form-group"><label data-en="Breed" data-bn="জাত">Breed</label><input type="text" placeholder="Golden Retriever"></div>
+      <div class="form-group"><label data-en="Age" data-bn="বয়স">Age</label><input type="text" placeholder="2 years"></div>
+      <div class="form-group"><label data-en="Price (৳)" data-bn="দাম (৳)">Price (৳)</label><input type="number" placeholder="15000"></div>
+      <div class="form-group"><label data-en="Location" data-bn="অবস্থান">Location</label><input type="text" placeholder="Dhaka"></div>
+      <div class="form-group full"><label data-en="Description" data-bn="বিবরণ">Description</label><textarea placeholder="Tell us about your pet..."></textarea></div>
+    </div>
+    <button class="btn-primary btn-full" data-en="Submit Listing" data-bn="তালিকা জমা দিন">Submit Listing</button>
+  </div>
+
+  <!-- Vet Booking Modal -->
+  <div class="modal" id="vetModal">
+    <button class="modal-close">×</button>
+    <h2 id="vetModalTitle">Book Appointment</h2>
+    <div class="vet-modal-info" id="vetModalInfo"></div>
+    <div class="form-grid">
+      <div class="form-group"><label data-en="Pet Name" data-bn="পেটের নাম">Pet Name</label><input type="text" placeholder="Buddy"></div>
+      <div class="form-group"><label data-en="Pet Type" data-bn="পেটের ধরন">Pet Type</label><select><option>Dog</option><option>Cat</option><option>Bird</option><option>Other</option></select></div>
+      <div class="form-group"><label data-en="Date" data-bn="তারিখ">Date</label><input type="date"></div>
+      <div class="form-group"><label data-en="Time Slot" data-bn="সময়">Time Slot</label><select><option>9:00 AM</option><option>10:30 AM</option><option>12:00 PM</option><option>3:00 PM</option><option>5:30 PM</option></select></div>
+      <div class="form-group full"><label data-en="Symptoms / Notes" data-bn="লক্ষণ / নোট">Symptoms / Notes</label><textarea placeholder="Describe the issue..."></textarea></div>
+    </div>
+    <div class="vet-actions">
+      <button class="btn-primary btn-full" data-en="Confirm Booking" data-bn="বুকিং নিশ্চিত করুন">Confirm Booking</button>
+      <button class="btn-ghost btn-full" data-en="📹 Start Video Call" data-bn="📹 ভিডিও কল শুরু করুন">📹 Start Video Call</button>
+    </div>
+  </div>
+
+  <!-- Report Lost/Found Modal -->
+  <div class="modal" id="reportModal">
+    <button class="modal-close">×</button>
+    <h2 data-en="📢 Report Pet" data-bn="📢 পেট রিপোর্ট">📢 Report Pet</h2>
+    <div class="form-grid">
+      <div class="form-group"><label data-en="Status" data-bn="অবস্থা">Status</label><select><option>Lost</option><option>Found</option></select></div>
+      <div class="form-group"><label data-en="Pet Type" data-bn="পেটের ধরন">Pet Type</label><select><option>Dog</option><option>Cat</option><option>Bird</option><option>Other</option></select></div>
+      <div class="form-group"><label data-en="Last Seen Location" data-bn="শেষ দেখা স্থান">Last Seen Location</label><input type="text" placeholder="Dhanmondi, Dhaka"></div>
+      <div class="form-group"><label data-en="Date" data-bn="তারিখ">Date</label><input type="date"></div>
+      <div class="form-group"><label data-en="Contact Number" data-bn="যোগাযোগ নম্বর">Contact Number</label><input type="text" placeholder="+880 1XXX-XXXXXX"></div>
+      <div class="form-group"><label data-en="Reward (Optional)" data-bn="পুরস্কার (ঐচ্ছিক)">Reward (Optional)</label><input type="text" placeholder="৳5,000"></div>
+      <div class="form-group full"><label data-en="Description" data-bn="বিবরণ">Description</label><textarea placeholder="Color, size, distinguishing features..."></textarea></div>
+    </div>
+    <button class="btn-primary btn-full" data-en="Submit Report" data-bn="রিপোর্ট জমা দিন">Submit Report</button>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
